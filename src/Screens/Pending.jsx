@@ -1,15 +1,12 @@
-import React, { useState } from "react";  
-import bg from "../assets/sam.png"; 
+import React from "react";
+import bg from "../assets/sam.png";
 
-export default function PendingTasksWithBackground() {
-  const [tasks, setTasks] = useState([
-    { id: 1, order: 123, done: false },
-    { id: 2, order: 124, done: false },
-    { id: 3, order: 125, done: false },
-  ]);
-
-  const markDone = (id) => {
-    setTasks(tasks.map(task => task.id === id ? { ...task, done: true } : task));
+export default function Pending({ tasks, setTasks, markDone }) {
+  // Update task when input changes
+  const handleChange = (id, field, value) => {
+    setTasks((prev) =>
+      prev.map((task) => (task.id === id ? { ...task, [field]: value } : task))
+    );
   };
 
   return (
@@ -17,27 +14,34 @@ export default function PendingTasksWithBackground() {
       className="min-h-screen bg-cover bg-center bg-no-repeat flex items-center justify-center"
       style={{ backgroundImage: `url(${bg})` }}
     >
-      {/* Overlay */}
-      {/* <div className="absolute inset-0 bg-white/10"></div> */}
-
-      {/* Task Container */}
       <div className="relative z-10 w-full max-w-md p-6 bg-white/20 backdrop-blur-lg rounded-xl shadow-lg">
-        {/* Heading */}
         <h1 className="text-3xl font-bold text-center text-white mb-6">Pending Tasks</h1>
 
-        {/* Task List */}
         <ul className="space-y-4">
           {tasks.map((task) => (
-            <li
-              key={task.id}
-              className="flex justify-between items-center bg-white/10 rounded-lg p-3 text-white"
-            >
-              {/* Order Number */}
-              <span className={`${task.done ? "line-through text-gray-300" : ""}`}>
-                Order #{task.order}
-              </span>
+            <li key={task.id} className="flex flex-col gap-2 bg-white/10 rounded-lg p-3 text-white">
+              <input
+                type="text"
+                value={task.customerName}
+                onChange={(e) => handleChange(task.id, "customerName", e.target.value)}
+                className="w-full px-3 py-2 rounded-lg bg-white/10 border border-white/50 text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-green-400"
+              />
+              <input
+                type="date"
+                value={task.date}
+                onChange={(e) => handleChange(task.id, "date", e.target.value)}
+                className="w-full px-3 py-2 rounded-lg bg-white/10 border border-white/50 text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-green-400"
+              />
+              <select
+                value={task.age}
+                onChange={(e) => handleChange(task.id, "age", e.target.value)}
+                className="w-full px-3 py-2 rounded-lg bg-white/10 border border-white/50 text-white focus:outline-none focus:ring-2 focus:ring-green-400"
+              >
+                {Array.from({ length: 100 }, (_, i) => i + 1).map((num) => (
+                  <option key={num} value={num} className="text-black">{num}</option>
+                ))}
+              </select>
 
-              {/* Done Button */}
               <button
                 onClick={() => markDone(task.id)}
                 disabled={task.done}
